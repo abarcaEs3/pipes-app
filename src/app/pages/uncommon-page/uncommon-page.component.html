@@ -58,6 +58,44 @@
 
 <div class="stats stats-vertical w-full shadow-lg lg:stats-horizontal">
 
+  <app-card title="JsonPipe" class="stat place-items-center">
+    <pre class="text-primary">{{ clients() | json }}</pre>
+    <pre class="text-primary">{{ client() | json }}</pre>
+    <pre class="text-primary">{{ clients().join(', ') | json }}</pre>
+  </app-card>
 
+  <app-card title="KeyValuePipe" class="stat place-items-center">
+    <!--<pre>{{ profile | keyvalue | json }}</pre>-->
+    <ul>
+      @for (item of profile | keyvalue; track $index) {
+        <li>
+          <strong class="text-primary">{{  item.key | titlecase }}:</strong>
+          <span>
+            {{ item.value }}
+          </span>
+        </li>
+      }
+    </ul>
+  </app-card>
+
+  <app-card title="AsyncPipe | Promise" class="stat place-items-center">
+    <p>{{ primiseValue | async}}</p>
+
+    @if ( primiseValue | async; as value ) {
+      <p class="text-primary">{{ value }}</p>
+    } @else {
+      <p class="text-accent">Espere por favor...</p>
+    }
+  </app-card>
+
+  <app-card title="AsyncPipe | Observable" class="stat place-items-center">
+    <p>{{ myObservableTimer | async}}</p>
+
+    @if ( myObservableTimer | async; as value ) {
+      <p class="text-primary">Valor: {{ value }}</p>
+    } @else {
+      <p class="text-accent">Cargando...</p>
+    }
+  </app-card>
 
 </div>
