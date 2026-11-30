@@ -1,0 +1,63 @@
+<section class="mx-6 mb-6 lg:mx-10">
+  <h1 class="text-2xl font-bold text-base-content">Pipes no tan comunes</h1>
+  <h3 class="mt-1 text-lg font-light text-base-content/60">
+    Pipes incluidos en Angular
+  </h3>
+</section>
+
+<div class="stats stats-vertical w-full shadow-lg lg:stats-horizontal">
+
+  <app-card title="i18nSelectPipe" class="stat place-items-center">
+    <p>Saludos {{ client().name }}, es un placer
+      {{ client().gender | i18nSelect : invitationMap }} a nuestro evento.</p>
+
+    <button (click)="changeClient()" class="btn btn-primary">
+      Cambiar cliente
+    </button>
+  </app-card>
+
+  <app-card title="i18nPluralPipe" class="stat place-items-center">
+    <p>
+      Actualmente {{ clients().length | i18nPlural : clientsMap }}
+    </p>
+
+    <button
+      [disabled]="clients().length === 0"
+      (click)="deleteClient()"
+      class="btn btn-primary"
+    >
+      Borrar cliente
+    </button>
+  </app-card>
+
+  <app-card title="SlicePipe" class="stat place-items-center">
+    <b>Original</b>
+    <p class="text-primary">
+      {{ clients().join(', ') }}
+    </p>
+
+    <b class="mt-2">Slice:0:2</b>
+    <p class="text-primary">
+      {{ clients() | slice : 0 : 2 }}
+    </p>
+
+    <b class="mt-2">Slice:3:5</b>
+    <p class="text-primary">
+      {{ clients() | slice : 3 : 5 }}
+    </p>
+
+    <b class="mt-2">Slice:4:5</b>
+    <p class="text-primary">
+      {{ clients() | slice : 4 : 5 }}
+    </p>
+  </app-card>
+
+</div>
+
+<div class="divider"></div>
+
+<div class="stats stats-vertical w-full shadow-lg lg:stats-horizontal">
+
+
+
+</div>
