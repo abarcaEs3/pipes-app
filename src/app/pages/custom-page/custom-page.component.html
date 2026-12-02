@@ -1,0 +1,93 @@
+<section class="mx-6 mb-6 lg:mx-10">
+  <h1 class="text-2xl font-bold text-base-content">Pipes Personalizados</h1>
+  <h3 class="mt-1 text-lg font-light text-base-content/60">Pipes no incluidos en Angular</h3>
+</section>
+
+<div class="stats stats-vertical w-sm shadow lg:stats-horizontal">
+  <div class="stat">
+    <div class="stat-title">Toggle Case Pipe</div>
+    <div class="stat-value">{{ name() | toggleCase : upperCase() }}</div>
+    <div class="stat-desc">{{ name() }}</div>
+
+    <button class="btn btn-primary" (click)="changeUpperCase()">
+      ToggleCase
+    </button>
+  </div>
+</div>
+
+<div class="divider my-2"></div>
+
+<section class="my-2">
+
+  <div class="flex gap-2 justify-end w-full my-2">
+
+    <label class="input">
+      <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </g>
+      </svg>
+      <input
+        type="search"
+        class="grow"
+        placeholder="Buscar por nombre "
+        (input)="searchQuery.set(txtSearch.value)"
+        #txtSearch
+      />
+    </label>
+
+    <div class="flex flex-1"></div>
+
+    <button (click)="sortBy.set('name')" class="btn btn-primary">
+      Por nombre
+    </button>
+    <button (click)="sortBy.set('canFly')" class="btn btn-accent">
+      Por volar
+    </button>
+    <button (click)="sortBy.set('color')" class="btn btn-secondary">
+      Por color
+    </button>
+    <button (click)="sortBy.set('creator')" class="btn btn-info">
+      Por creador
+    </button>
+  </div>
+</section>
+
+<section class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Puede volar</th>
+        <th>Color</th>
+        <th>Creador</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row 1 -->
+      @for (hero of heroes()| heroFilter: searchQuery() | heroSortBy: sortBy(); track $index; let i = $index) {
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ hero.name }}</td>
+        <td>
+          <span class="text-xs w-44" [class.text-success]="hero.canFly" [class.text-secondary]="!hero.canFly">
+            {{ hero.canFly | canFly }}</span>
+        </td>
+        <td>
+          <span [style.color]="ColorMap[hero.color]">
+            {{ hero.color | heroColorPipe | titlecase }}
+          </span>
+        </td>
+        <td>
+          <span [class.text-success]="hero.creator === 0" [class.text-secondary]="hero.creator === 1">
+            {{ hero.creator | creatorPipe }}
+          </span>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</section>
